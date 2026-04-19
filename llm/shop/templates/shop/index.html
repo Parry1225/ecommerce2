@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>專業心靈諮詢 | 命運之輪</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        font-family: 'Noto Sans TC', sans-serif;
+        scroll-behavior: smooth;
+        background:
+          radial-gradient(circle at 20% 20%, rgba(255, 223, 128, 0.14), transparent 22%),
+          radial-gradient(circle at 80% 25%, rgba(255, 210, 90, 0.12), transparent 20%),
+          radial-gradient(circle at 50% 75%, rgba(255, 236, 180, 0.08), transparent 24%),
+          linear-gradient(135deg, #1d1303 0%, #3b2606 20%, #140d02 45%, #53340a 70%, #1a1003 100%);
+        color: #f8f1dc;
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.16;
+        background-image:
+          radial-gradient(circle, rgba(255, 248, 220, 0.9) 1px, transparent 1.5px),
+          radial-gradient(circle, rgba(255, 210, 110, 0.7) 1px, transparent 1.5px);
+        background-size: 140px 140px, 220px 220px;
+        background-position: 0 0, 70px 90px;
+        z-index: 0;
+      }
+
+      body::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.08;
+        background-image:
+          linear-gradient(rgba(255, 230, 160, 0.1) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 230, 160, 0.1) 1px, transparent 1px);
+        background-size: 36px 36px;
+        z-index: 0;
+      }
+
+      .page-layer {
+        position: relative;
+        z-index: 1;
+      }
+
+      .glass-nav {
+        background: linear-gradient(
+          90deg,
+          rgba(84, 53, 8, 0.62),
+          rgba(133, 90, 14, 0.32),
+          rgba(84, 53, 8, 0.62)
+        );
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+      }
+
+      .hero-badge {
+        background: linear-gradient(
+          90deg,
+          rgba(255, 239, 190, 0.08),
+          rgba(255, 205, 90, 0.18),
+          rgba(255, 239, 190, 0.08)
+        );
+        border: 1px solid rgba(255, 223, 145, 0.2);
+        box-shadow: 0 0 24px rgba(255, 205, 90, 0.08);
+      }
+
+      .hero-title {
+        background: linear-gradient(90deg, #fff8dc 0%, #fcd34d 45%, #f59e0b 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .cta-button {
+        background: linear-gradient(145deg, #fff3bf, #facc15, #f59e0b);
+        color: #2f1b00;
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.7),
+          0 8px 20px rgba(250, 204, 21, 0.22);
+        transition: all 0.3s ease;
+      }
+
+      .cta-button:hover {
+        transform: translateY(-2px);
+        filter: brightness(1.05);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.8),
+          0 14px 28px rgba(250, 204, 21, 0.28);
+      }
+
+      .card-shell {
+        background: linear-gradient(
+          145deg,
+          rgba(255, 245, 190, 0.55),
+          rgba(255, 196, 60, 0.24),
+          rgba(120, 75, 0, 0.16),
+          rgba(255, 235, 160, 0.36)
+        );
+        border-radius: 1.5rem;
+        padding: 1px;
+        transition: all 0.35s ease;
+        box-shadow: 0 12px 35px rgba(0, 0, 0, 0.28);
+      }
+
+      .card-shell:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.36);
+      }
+
+      .card-inner {
+        position: relative;
+        overflow: hidden;
+        border-radius: 1.5rem;
+        background: linear-gradient(
+          180deg,
+          rgba(64, 41, 6, 0.78),
+          rgba(33, 21, 4, 0.88)
+        );
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+      }
+
+      .card-inner::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(circle at top left, rgba(255, 239, 180, 0.16), transparent 30%),
+          radial-gradient(circle at bottom right, rgba(255, 191, 73, 0.12), transparent 28%);
+        pointer-events: none;
+      }
+
+      .icon-panel {
+        background: linear-gradient(
+          145deg,
+          rgba(255, 244, 200, 0.14),
+          rgba(255, 196, 60, 0.08)
+        );
+        border-right: 1px solid rgba(255, 224, 160, 0.08);
+      }
+
+      .book-btn {
+        background: linear-gradient(145deg, #fff3bf, #facc15, #f59e0b);
+        color: #2f1b00;
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.7),
+          0 6px 16px rgba(250, 204, 21, 0.2);
+        transition: all 0.3s ease;
+      }
+
+      .book-btn:hover {
+        transform: translateY(-2px);
+        filter: brightness(1.05);
+      }
+
+      .gold-text {
+        color: #fcd34d;
+      }
+
+      .soft-text {
+        color: rgba(255, 247, 220, 0.76);
+      }
+
+      .muted-text {
+        color: rgba(255, 241, 204, 0.55);
+      }
+
+      /* AI 小機器人 */
+      .helper-fab {
+        position: fixed;
+        right: 24px;
+        bottom: 24px;
+        width: 68px;
+        height: 68px;
+        border-radius: 9999px;
+        border: 1px solid rgba(255, 224, 160, 0.28);
+        background:
+          radial-gradient(circle at 30% 30%, rgba(255, 248, 220, 0.95), rgba(250, 204, 21, 0.92) 45%, rgba(245, 158, 11, 0.95) 100%);
+        box-shadow:
+          0 12px 30px rgba(0, 0, 0, 0.35),
+          0 0 28px rgba(250, 204, 21, 0.25),
+          inset 0 2px 10px rgba(255, 255, 255, 0.35);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #3b2206;
+        font-size: 30px;
+        cursor: pointer;
+        z-index: 60;
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+      }
+
+      .helper-fab:hover {
+        transform: translateY(-4px) scale(1.04);
+      }
+
+      .helper-panel {
+        position: fixed;
+        right: 24px;
+        bottom: 104px;
+        width: 360px;
+        max-width: calc(100vw - 24px);
+        height: 540px;
+        max-height: calc(100vh - 140px);
+        border-radius: 24px;
+        overflow: hidden;
+        display: none;
+        flex-direction: column;
+        z-index: 60;
+        background:
+          linear-gradient(180deg, rgba(63, 40, 7, 0.96), rgba(29, 18, 4, 0.98));
+        border: 1px solid rgba(255, 223, 145, 0.18);
+        box-shadow:
+          0 20px 50px rgba(0, 0, 0, 0.45),
+          0 0 30px rgba(250, 204, 21, 0.12);
+        backdrop-filter: blur(14px);
+      }
+
+      .helper-panel.open {
+        display: flex;
+      }
+
+      .helper-header {
+        padding: 16px 18px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background:
+          linear-gradient(90deg, rgba(255, 239, 190, 0.08), rgba(255, 205, 90, 0.16), rgba(255, 239, 190, 0.08));
+        border-bottom: 1px solid rgba(255, 223, 145, 0.12);
+      }
+
+      .helper-title {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .helper-avatar {
+        width: 42px;
+        height: 42px;
+        border-radius: 9999px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+        color: #3b2206;
+        background:
+          radial-gradient(circle at 30% 30%, #fff6d8, #facc15 50%, #f59e0b 100%);
+        box-shadow:
+          inset 0 2px 8px rgba(255,255,255,0.45),
+          0 6px 14px rgba(250, 204, 21, 0.22);
+      }
+
+      .helper-close {
+        border: none;
+        background: transparent;
+        color: rgba(255, 241, 204, 0.7);
+        font-size: 24px;
+        cursor: pointer;
+      }
+
+      .helper-close:hover {
+        color: #fde68a;
+      }
+
+      .helper-messages {
+        flex: 1;
+        overflow-y: auto;
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        background:
+          radial-gradient(circle at top left, rgba(255, 239, 180, 0.08), transparent 26%),
+          radial-gradient(circle at bottom right, rgba(255, 191, 73, 0.06), transparent 24%);
+      }
+
+      .msg {
+        max-width: 82%;
+        padding: 12px 14px;
+        border-radius: 16px;
+        line-height: 1.6;
+        font-size: 14px;
+        white-space: pre-wrap;
+      }
+
+      .msg.bot {
+        align-self: flex-start;
+        color: rgba(255, 247, 220, 0.92);
+        background:
+          linear-gradient(180deg, rgba(88, 57, 11, 0.9), rgba(54, 33, 7, 0.92));
+        border: 1px solid rgba(255, 224, 160, 0.08);
+      }
+
+      .msg.user {
+        align-self: flex-end;
+        color: #2f1b00;
+        background:
+          linear-gradient(145deg, #fff3bf, #facc15, #f59e0b);
+        box-shadow: inset 0 1px 0 rgba(255,255,255,0.6);
+      }
+
+      .helper-input-area {
+        border-top: 1px solid rgba(255, 223, 145, 0.12);
+        padding: 14px;
+        background: rgba(28, 17, 4, 0.86);
+      }
+
+      .helper-form {
+        display: flex;
+        gap: 10px;
+      }
+
+      .helper-input {
+        flex: 1;
+        border: 1px solid rgba(255, 223, 145, 0.14);
+        background: rgba(255, 248, 220, 0.06);
+        color: #f8f1dc;
+        border-radius: 14px;
+        padding: 12px 14px;
+        outline: none;
+      }
+
+      .helper-input::placeholder {
+        color: rgba(255, 241, 204, 0.38);
+      }
+
+      .helper-input:focus {
+        border-color: rgba(250, 204, 21, 0.4);
+        box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.08);
+      }
+
+      .helper-send {
+        border: none;
+        border-radius: 14px;
+        padding: 0 16px;
+        font-weight: 700;
+        color: #2f1b00;
+        cursor: pointer;
+        background: linear-gradient(145deg, #fff3bf, #facc15, #f59e0b);
+        box-shadow:
+          inset 0 1px 0 rgba(255,255,255,0.7),
+          0 6px 16px rgba(250, 204, 21, 0.18);
+      }
+
+      .helper-send:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+
+      @media (max-width: 640px) {
+        .helper-panel {
+          right: 12px;
+          left: 12px;
+          bottom: 92px;
+          width: auto;
+          height: 65vh;
+        }
+
+        .helper-fab {
+          right: 16px;
+          bottom: 16px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="page-layer">
+      <nav class="p-6 border-b border-amber-300/10 glass-nav">
+        <div class="max-w-5xl mx-auto flex justify-between items-center">
+          <h1 class="text-xl font-bold tracking-tight text-white">
+            命運之輪
+            <span class="gold-text text-sm ml-2 font-normal">Fortune Wheel</span>
+          </h1>
+          <div class="space-x-8 text-sm muted-text">
+            <a href="#" class="hover:text-yellow-200 transition">所有服務</a>
+            <a href="#" class="hover:text-yellow-200 transition">關於我們</a>
+            <a href="#" class="hover:text-yellow-200 transition">聯繫預約</a>
+          </div>
+        </div>
+      </nav>
+
+      <header class="py-32 px-6">
+        <div class="max-w-4xl mx-auto text-center" data-aos="fade-up">
+          <div
+            class="hero-badge inline-flex items-center rounded-full px-5 py-2 mb-6 text-sm text-yellow-100/90"
+          >
+            Golden Mystic Consultation
+          </div>
+
+          <h2
+            class="text-4xl md:text-5xl font-bold mb-6 leading-tight hero-title"
+          >
+            探索內在與未來的連結
+          </h2>
+
+          <p class="text-lg soft-text max-w-2xl mx-auto leading-relaxed">
+            結合傳統智慧與現代諮詢，我們提供最專業的塔羅解析與星座運勢建議。<br />
+            在迷茫的時刻，為您尋找最清晰的行動方向。
+          </p>
+
+          <div class="mt-10">
+            <a
+              href="#services"
+              class="cta-button px-8 py-3 rounded-full font-medium inline-block"
+            >
+              瀏覽諮詢項目
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <main id="services" class="max-w-5xl mx-auto px-6 pb-32">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {% for item in services %}
+          <div
+            class="card-shell"
+            data-aos="fade-up"
+            data-aos-delay="{{ forloop.counter0|add:1 }}00"
+          >
+            <div class="card-inner flex">
+              <div
+                class="w-1/3 icon-panel flex items-center justify-center text-5xl"
+              >
+                {{ item.icon }}
+              </div>
+
+              <div class="w-2/3 p-6 flex flex-col justify-between relative z-10">
+                <div>
+                  <span
+                    class="text-xs font-bold gold-text uppercase tracking-widest"
+                  >
+                    {{ item.category }}
+                  </span>
+
+                  <h3 class="text-xl font-bold text-white mt-1 mb-2">
+                    {{ item.name }}
+                  </h3>
+
+                  <p class="soft-text text-sm leading-relaxed line-clamp-2">
+                    {{ item.description }}
+                  </p>
+                </div>
+
+                <div class="mt-6 flex justify-between items-center">
+                  <span class="text-xl font-bold text-yellow-100">
+                    ${{ item.price }}
+                  </span>
+
+                  <button
+                    class="book-btn text-sm px-4 py-2 rounded-lg font-bold"
+                  >
+                    立即預約
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </main>
+
+      <footer
+        class="border-t border-amber-300/10 py-12 text-center muted-text text-sm bg-[linear-gradient(90deg,rgba(50,30,0,0.22),rgba(120,80,0,0.12),rgba(50,30,0,0.22))]"
+      >
+        <p>&copy; 2024 命運之輪專業諮詢中心. All rights reserved.</p>
+      </footer>
+    </div>
+
+    <!-- Django CSRF -->
+    {% csrf_token %}
+
+    <!-- 右下角 AI 小幫手 -->
+    <button id="helperFab" class="helper-fab" aria-label="開啟 AI 諮詢">
+      🤖
+    </button>
+
+    <div id="helperPanel" class="helper-panel">
+      <div class="helper-header">
+        <div class="helper-title">
+          <div class="helper-avatar">✨</div>
+          <div>
+            <div class="text-sm font-bold text-yellow-100">命運小幫手</div>
+            <div class="text-xs text-yellow-100/60">即時諮詢・溫柔回應</div>
+          </div>
+        </div>
+        <button id="helperClose" class="helper-close" aria-label="關閉">×</button>
+      </div>
+
+      <div id="helperMessages" class="helper-messages">
+        <div class="msg bot">
+          嗨，我是命運小幫手 ✨
+          你可以問我：
+          - 我適合哪種諮詢服務？
+          - 最近心情很亂該從哪裡開始？
+          - 愛情、學業、未來方向可以先選哪個方案？
+        </div>
+      </div>
+
+      <div class="helper-input-area">
+        <form id="helperForm" class="helper-form">
+          <input
+            id="helperInput"
+            class="helper-input"
+            type="text"
+            placeholder="輸入你的問題..."
+            maxlength="500"
+          />
+          <button id="helperSend" class="helper-send" type="submit">送出</button>
+        </form>
+      </div>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+      AOS.init({ duration: 800, once: true });
+
+      function getCookie(name) {
+        let cookieValue = null;
+        if (document.cookie && document.cookie !== "") {
+          const cookies = document.cookie.split(";");
+          for (let i = 0; i < cookies.length; i++) {
+            const cookie = cookies[i].trim();
+            if (cookie.substring(0, name.length + 1) === (name + "=")) {
+              cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+              break;
+            }
+          }
+        }
+        return cookieValue;
+      }
+
+      const csrftoken = getCookie("csrftoken");
+
+      const helperFab = document.getElementById("helperFab");
+      const helperPanel = document.getElementById("helperPanel");
+      const helperClose = document.getElementById("helperClose");
+      const helperMessages = document.getElementById("helperMessages");
+      const helperForm = document.getElementById("helperForm");
+      const helperInput = document.getElementById("helperInput");
+      const helperSend = document.getElementById("helperSend");
+
+      function toggleHelper(open) {
+        if (open) {
+          helperPanel.classList.add("open");
+          helperInput.focus();
+        } else {
+          helperPanel.classList.remove("open");
+        }
+      }
+
+      function appendMessage(role, text) {
+        const div = document.createElement("div");
+        div.className = `msg ${role}`;
+        div.textContent = text;
+        helperMessages.appendChild(div);
+        helperMessages.scrollTop = helperMessages.scrollHeight;
+      }
+
+      helperFab.addEventListener("click", () => toggleHelper(true));
+      helperClose.addEventListener("click", () => toggleHelper(false));
+
+      helperForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const text = helperInput.value.trim();
+        if (!text) return;
+
+        appendMessage("user", text);
+        helperInput.value = "";
+        helperSend.disabled = true;
+
+        const loading = document.createElement("div");
+        loading.className = "msg bot";
+        loading.textContent = "我正在幫你整理方向...";
+        helperMessages.appendChild(loading);
+        helperMessages.scrollTop = helperMessages.scrollHeight;
+
+        try {
+          const response = await fetch("{% url 'chat_api' %}", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "X-CSRFToken": csrftoken
+            },
+            body: JSON.stringify({ message: text })
+          });
+
+          const data = await response.json();
+          loading.remove();
+
+          if (!response.ok) {
+            appendMessage("bot", data.error || "發生錯誤，請稍後再試。");
+          } else {
+            appendMessage("bot", data.reply || "目前沒有取得回應。");
+          }
+        } catch (err) {
+          loading.remove();
+          appendMessage("bot", "目前無法連線到諮詢服務，請稍後再試。");
+        } finally {
+          helperSend.disabled = false;
+          helperInput.focus();
+        }
+      });
+    </script>
+  </body>
+</html>
